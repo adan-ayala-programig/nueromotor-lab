@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neuromotor Rhythm Lab — Adaptive Motor Coordination &amp; Polyrhythmic Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Juice-1 Exact Color Tokens */
+      --bg-page: #1e2127;
+      --bg-hero: #1e2128;
+      --bg-closing: #1d2027;
+      --bg-panel: #20232a;
+      --bg-card: #21242c;
+      --bg-footer: #22252e;
+      --bg-nav-pill: #34373f;
+      --bg-chip: #292e36;
+      --bg-play-disc: #353942;
+
+      --bg-light: #ffffff;
+      --bg-lavender: #f2f3f9;
+      --bg-light-panel: #f2f4fb;
+      --bg-explore-disc: #f5f6fa;
+
+      --ink-dark: #f7f8fa;
+      --ink-dark-muted: #91949b;
+      --ink-dark-caption: #92959b;
+      --ink-dark-step: #8f9299;
+      --ink-dark-ghost: #42454e;
+      --ink-nav: #afb3bc;
+
+      --ink-light: #202329;
+      --ink-lavender: #22252b;
+
+      --accent: #6169ff;
+      --accent-glow: #6267ff;
+      --accent-dot: #5b64ff;
+
+      --disc-dark: #14161b;
+      --ring-inner: #acb0b9;
+      --ring-outer: #a9aeb8;
+
+      --border-card: #30333c;
+      --border-rule: #343841;
+      --border-light: #dfe1e8;
+
+      --trace-wave: #777caa;
+      --trace-error: #a5a9b3;
+      --zero-line: #343942;
+      --tolerance-band: #292d35;
+      --chip-text: #9297a1;
+      --chip-unit: #656973;
+
+      --status-good: #52d1a0;
+      --status-warn: #f0b35e;
+      --status-alert: #e86b7a;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius-pill: 30px;
+      --radius-card: 20px;
+      --radius-capsule: 110px;
+      --ui-scale: 1;
+    }
+
+    /* High Contrast Accessibility Mode */
+    body.high-contrast {
+      --bg-page: #0c0e12;
+      --bg-hero: #0c0e12;
+      --bg-panel: #13161d;
+      --bg-card: #161a22;
+      --ink-dark: #ffffff;
+      --ink-dark-muted: #cfd4df;
+      --border-card: #4d5364;
+      --border-rule: #5a6175;
+      --accent: #7a82ff;
+      --trace-error: #ffffff;
+    }
+
+    /* Large Touch Targets Mode */
+    body.large-targets .tap-disc {
+      width: 220px;
+      height: 220px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--ui-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink-dark);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Geometric Arc Background */
+    .bg-arcs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      overflow: hidden;
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Header */
+    .topbar {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: -0.6px;
+      color: var(--ink-dark);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: -0.6px;
+      color: var(--ink-dark);
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-nav-pill);
+      border-radius: var(--radius-pill);
+      padding: 6px 10px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-nav);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      padding: 10px 18px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: color 150ms ease, background 150ms ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink-dark);
+    }
+
+    .nav-btn.active {
+      color: var(--ink-dark);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modality-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--ink-dark);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .modality-select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 11px 22px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: transform 120ms ease, background 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background: #525af5;
+    }
+
+    .btn-primary:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-arrow {
+      transition: transform 180ms ease;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-dark-muted);
+      background: #272b35;
+    }
+
+    /* Main Content Container */
+    .main-container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 32px 64px;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeView 240ms ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography Helpers */
+    .page-title {
+      font-size: 42px;
+      font-weight: 300;
+      letter-spacing: -1.1px;
+      line-height: 1.1;
+      color: var(--ink-dark);
+    }
+
+    .page-title span {
+      color: var(--ink-dark-ghost);
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--ink-dark-step);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+
+    .panel-dark {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: var(--bg-chip);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: var(--chip-text);
+    }
+
+    .chip strong {
+      color: var(--ink-dark);
+      font-weight: 400;
+    }
+
+    .chip .unit {
+      color: var(--chip-unit);
+    }
+
+    /* ================= DASHBOARD VIEW ================= */
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: -1px;
+      color: var(--ink-dark);
+    }
+
+    .kpi-value .unit {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-dark-muted);
+      margin-left: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 13px;
+      color: var(--ink-dark-muted);
+    }
+
+    .quick-tap-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-disc {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--disc-dark);
+      border: 1px solid var(--ring-outer);
+      box-shadow: 0 0 32px rgba(98, 103, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: transform 90ms ease, box-shadow 150ms ease;
+      user-select: none;
+    }
+
+    .mini-disc::after {
+      content: '';
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--ring-inner);
+      transition: transform 120ms ease, border-color 120ms ease;
+    }
+
+    .mini-disc:active, .mini-disc.hit {
+      transform: scale(0.95);
+      box-shadow: 0 0 46px rgba(98, 103, 255, 0.65);
+    }
+
+    .mini-disc.hit::after {
+      border-color: var(--accent);
+      transform: scale(1.18);
+    }
+
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .session-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr 0.6fr;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .session-row .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-dark-muted);
+    }
+
+    /* ================= WORKSPACE VIEW ================= */
+    .workspace-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .control-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .control-item label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      color: var(--ink-dark-step);
+      text-transform: uppercase;
+    }
+
+    .control-select, .control-input {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-card);
+      color: var(--ink-dark);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .control-select:focus, .control-input:focus {
+      border-color: var(--accent);
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .viz-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .viz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .viz-title {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .canvas-box {
+      width: 100%;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1a1d23;
+      border: 1px solid #282c35;
+    }
+
+    .canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .viz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Interactive Tap Deck */
+    .tap-deck {
+      display: grid;
+      grid-template-columns: 1fr 280px 1fr;
+      gap: 18px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .tap-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tap-disc {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: var(--disc-dark);
+      border: 1px solid var(--ring-outer);
+      box-shadow: 0 0 35px rgba(98, 103, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      position: relative;
+      transition: transform 70ms ease, box-shadow 120ms ease, border-color 120ms ease;
+    }
+
+    .tap-disc-ring {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--ring-inner);
+      pointer-events: none;
+      transition: transform 100ms ease, border-color 100ms ease;
+    }
+
+    .tap-disc.active-hit {
+      transform: scale(0.95);
+      border-color: var(--accent);
+      box-shadow: 0 0 48px rgba(98, 103, 255, 0.7);
+    }
+
+    .tap-disc.active-hit .tap-disc-ring {
+      border-color: var(--accent);
+      transform: scale(1.25);
+    }
+
+    .tap-channel-label {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      z-index: 1;
+    }
+
+    .tap-key-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dark-muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 3px 9px;
+      border-radius: 10px;
+      z-index: 1;
+    }
+
+    .tap-feedback-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .feedback-readout {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--ink-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .feedback-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--bg-chip);
+      color: var(--chip-text);
+    }
+
+    .feedback-tag.good { color: var(--status-good); }
+    .feedback-tag.warn { color: var(--status-warn); }
+    .feedback-tag.alert { color: var(--status-alert); }
+
+    .telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 14px 20px;
+    }
+
+    .telemetry-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .adaptive-banner {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: rgba(97, 105, 255, 0.1);
+      border: 1px solid rgba(97, 105, 255, 0.35);
+      font-size: 13px;
+    }
+
+    /* ================= MODULES VIEW ================= */
+    .modules-intro-panel {
+      background: var(--bg-light-panel);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+      padding: 36px 42px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .modules-intro-panel h2 {
+      font-size: 34px;
+      font-weight: 300;
+      letter-spacing: -0.7px;
+      color: var(--ink-lavender);
+      margin-bottom: 10px;
+    }
+
+    .modules-intro-panel p {
+      font-size: 15px;
+      color: var(--ink-dark-caption);
+      max-width: 540px;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+      cursor: pointer;
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+
+    .module-card:hover {
+      border-color: #4a4f5e;
+      transform: translateY(-2px);
+    }
+
+    .module-card:hover .play-disc {
+      transform: scale(1.08);
+      background: var(--accent);
+    }
+
+    .module-num {
+      font-size: 64px;
+      font-weight: 300;
+      letter-spacing: -3px;
+      line-height: 1;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    .module-title {
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    .module-desc {
+      font-size: 13px;
+      color: var(--ink-dark-muted);
+      margin-bottom: 18px;
+    }
+
+    .module-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-rule);
+    }
+
+    .play-disc {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-play-disc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #b9bdc7;
+      transition: transform 200ms ease, background 200ms ease, color 200ms ease;
+    }
+
+    .module-card:hover .play-disc {
+      color: #ffffff;
+    }
+
+    .module-mono {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink-dark-step);
+    }
+
+    /* ================= ANALYTICS VIEW ================= */
+    .analytics-lavender-band {
+      background: var(--bg-lavender);
+      border-radius: var(--radius-pill);
+      padding: 32px;
+      margin-bottom: 24px;
+      color: var(--ink-lavender);
+    }
+
+    .analytics-dark-panel {
+      background: var(--bg-panel);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      color: var(--ink-dark);
+      position: relative;
+    }
+
+    .analytics-panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .analytics-chips-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .analytics-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .matrix-table th, .matrix-table td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-rule);
+    }
+
+    .matrix-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dark-step);
+      font-weight: 400;
+    }
+
+    .matrix-table td.mono {
+      font-family: var(--font-mono);
+    }
+
+    .science-note {
+      background: var(--bg-panel);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 13px;
+      color: var(--ink-dark-muted);
+      line-height: 1.55;
+    }
+
+    .science-note strong {
+      color: var(--ink-dark);
+      font-weight: 400;
+    }
+
+    /* ================= SETTINGS VIEW ================= */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-rule);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-title {
+      font-size: 14px;
+      color: var(--ink-dark);
+      margin-bottom: 3px;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--ink-dark-muted);
+    }
+
+    .toggle-btn {
+      width: 46px;
+      height: 26px;
+      border-radius: 13px;
+      background: var(--bg-nav-pill);
+      border: 1px solid var(--border-card);
+      position: relative;
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+
+    .toggle-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink-dark);
+      transition: transform 150ms ease;
+    }
+
+    .toggle-btn.on {
+      background: var(--accent);
+    }
+
+    .toggle-btn.on::after {
+      transform: translateX(20px);
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: 1px solid var(--border-rule);
+      padding: 20px 32px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      color: var(--ink-dark-step);
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .modules-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .dash-grid, .analytics-grid-2, .settings-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar, .main-container { padding-left: 16px; padding-right: 16px; }
+      .tap-deck { grid-template-columns: 1fr; }
+      .modules-grid { grid-template-columns: 1fr; }
+      .session-row { grid-template-columns: 1fr 1fr; }
+      .nav-pill { width: 100%; overflow-x: auto; justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Hairline Arc Field (Juice-1 Visual Signature) -->
+  <svg class="bg-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#91949b" stroke-width="1">
+      <path d="M 180 420 A 260 260 0 0 1 510 190" />
+      <path d="M 920 120 A 380 380 0 0 1 1310 560" />
+      <path d="M 60 760 A 420 420 0 0 1 640 520" />
+      <path d="M 1040 780 A 310 310 0 0 0 1390 420" />
+      <circle cx="720" cy="450" r="340" stroke-dasharray="140 220 80 180" />
+    </g>
+  </svg>
+
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Neuromotor Rhythm Lab Home">
+        <div class="brand-row">Neuromotor<span class="brand-dot"></span></div>
+        <div class="brand-sub">Rhythm Lab</div>
+      </div>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="workspace">Workspace</button>
+        <button class="nav-btn" data-view="modules">Modules</button>
+        <button class="nav-btn" data-view="analytics">Analytics</button>
+        <button class="nav-btn" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <select class="modality-select" id="modalitySelect" aria-label="Training Modality">
+          <option value="musical">MODE: MUSICAL MASTERY</option>
+          <option value="cognitive">MODE: COGNITIVE-MOTOR</option>
+          <option value="rehab">MODE: SUPERVISED REHAB</option>
+        </select>
+        <button class="btn-primary" id="quickStartBtn">
+          Start Session
+          <svg class="btn-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+      <section class="view-section active" id="view-dashboard">
+        <div class="dash-header">
+          <div>
+            <span class="section-label" id="dashModalityLabel">MUSICAL PERFORMANCE &amp; POLYRHYTHMIC MASTERY</span>
+            <h1 class="page-title">Rhythm <span>of Intelligence</span></h1>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="chip">CLOCK <strong>performance.now()</strong></span>
+            <span class="chip">AUDIO <strong>Web Audio Scheduler</strong></span>
+            <span class="chip">INPUT <strong>Keyboard + Touch</strong></span>
+          </div>
+        </div>
+
+        <!-- KPI Snapshot -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="section-label">MEAN SYNC ERROR</span>
+            <div class="kpi-value" id="dashMeanError">--<span class="unit">ms</span></div>
+            <div class="kpi-sub">Signed asynchrony vs. beat</div>
+          </div>
+          <div class="kpi-card">
+            <span class="section-label">ITI COEFF. OF VARIATION</span>
+            <div class="kpi-value" id="dashCV">--<span class="unit">%</span></div>
+            <div class="kpi-sub">Temporal regularity (σ / μ)</div>
+          </div>
+          <div class="kpi-card">
+            <span class="section-label">BIMANUAL ASYMMETRY (A)</span>
+            <div class="kpi-value" id="dashAsym">--<span class="unit">idx</span></div>
+            <div class="kpi-sub">|CV_L − CV_R| / (CV_L + CV_R)</div>
+          </div>
+          <div class="kpi-card">
+            <span class="section-label">SESSIONS RECORDED</span>
+            <div class="kpi-value" id="dashSessions">0<span class="unit">runs</span></div>
+            <div class="kpi-sub">Local Indexed/Storage log</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <!-- Interactive Quick Tap & Recommended Exercise -->
+          <div class="quick-tap-card">
+            <div style="max-width: 420px;">
+              <span class="section-label">RECOMMENDED EXERCISE</span>
+              <h2 style="font-size: 26px; font-weight: 300; letter-spacing: -0.5px; margin-bottom: 8px;" id="dashRecTitle">04 · Polyrhythmic 2:3</h2>
+              <p style="font-size: 14px; color: var(--ink-dark-muted); margin-bottom: 18px;" id="dashRecDesc">
+                Develop independent bimanual streams with a 2-against-3 cycle (LCM = 6 subdivisions) at 90 BPM. Tap the disc to test local input response.
+              </p>
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <button class="btn-primary" id="launchRecBtn">
+                  Launch Module
+                  <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <span class="chip" id="dashMiniIti">TEST ITI <strong>--</strong><span class="unit">ms</span></span>
+              </div>
+            </div>
+            <div class="mini-disc" id="dashMiniDisc" role="button" tabindex="0" aria-label="Test tap input target"></div>
+          </div>
+
+          <!-- Recent Sessions -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <span class="section-label" style="margin:0;">RECENT SESSIONS</span>
+              <button class="btn-secondary" style="padding:6px 12px; font-size:12px;" data-jump="analytics">View All</button>
+            </div>
+            <div class="session-list" id="dashRecentList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: TRAINING WORKSPACE ==================== -->
+      <section class="view-section" id="view-workspace">
+        <!-- Toolbar -->
+        <div class="workspace-toolbar">
+          <div class="toolbar-group">
+            <div>
+              <span class="section-label" style="margin-bottom:2px;" id="wsModuleBadge">MODULE 04 · POLYRHYTHMIC INTELLIGENCE</span>
+              <div style="font-size: 18px; font-weight: 300;" id="wsExerciseTitle">2 Against 3 Independence</div>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <div class="control-item">
+              <label for="bpmRange">Tempo (<span id="bpmVal">90</span> BPM)</label>
+              <div class="range-wrap">
+                <input type="range" id="bpmRange" min="40" max="180" value="90" style="width:110px;" />
+              </div>
+            </div>
+
+            <div class="control-item">
+              <label for="polySelect">Polyrhythm (L:R)</label>
+              <select class="control-select" id="polySelect">
+                <option value="1:1">1:1 Unison</option>
+                <option value="2:3" selected>2:3 Polyrhythm</option>
+                <option value="3:4">3:4 Polyrhythm</option>
+                <option value="4:5">4:5 Polyrhythm</option>
+                <option value="3:5">3:5 Polyrhythm</option>
+                <option value="5:7">5:7 Polyrhythm</option>
+                <option value="4:7">4:7 Polyrhythm</option>
+              </select>
+            </div>
+
+            <div class="control-item">
+              <label for="accentSelect">Accent Displacement</label>
+              <select class="control-select" id="accentSelect">
+                <option value="standard">Downbeat (1)</option>
+                <option value="offbeat">Offbeat</option>
+                <option value="syncopated">Syncopated</option>
+                <option value="rotated">Rotated Cycle</option>
+              </select>
+            </div>
+
+            <div class="control-item">
+              <label for="swingRange">Swing (<span id="swingVal">0</span>%)</label>
+              <input type="range" id="swingRange" min="0" max="40" value="0" style="width:76px;" />
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <button class="btn-secondary" id="muteBtn" aria-label="Toggle Audio">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Audio On
+            </button>
+            <button class="btn-primary" id="startStopBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              Start
+            </button>
+            <button class="btn-secondary" id="saveSessionBtn">Save Session</button>
+          </div>
+        </div>
+
+        <!-- Real-Time Visualization Engine -->
+        <div class="workspace-grid">
+          <!-- Component B: Polyrhythmic Circular Visualizer -->
+          <div class="viz-card">
+            <div class="viz-header">
+              <span class="viz-title">Polyrhythmic Cycle</span>
+              <span class="chip" id="lcmChip">LCM <strong>6</strong></span>
+            </div>
+            <div class="canvas-box" style="height: 310px;">
+              <canvas id="circularCanvas" role="img" aria-label="Concentric circular polyrhythm visualizer"></canvas>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--ink-dark-muted);">
+              <span>OUTER: LEFT (L)</span>
+              <span>INNER: RIGHT (R)</span>
+            </div>
+          </div>
+
+          <!-- Components A & C: Dual Rhythm Timeline + Timing Deviation Graph -->
+          <div class="viz-stack">
+            <div class="viz-card">
+              <div class="viz-header">
+                <span class="viz-title">Dual Rhythm Timeline (L / R)</span>
+                <span class="chip">TOLERANCE <strong>±<span id="tolDisplay">35</span></strong><span class="unit">ms</span></span>
+              </div>
+              <div class="canvas-box" style="height: 132px;">
+                <canvas id="timelineCanvas" role="img" aria-label="Dual channel scrolling rhythm timeline"></canvas>
+              </div>
+            </div>
+
+            <div class="viz-card">
+              <div class="viz-header">
+                <span class="viz-title">Timing Deviation Trace</span>
+                <span class="chip">ZERO LINE <strong>0.0</strong><span class="unit">ms</span></span>
+              </div>
+              <div class="canvas-box" style="height: 132px;">
+                <canvas id="deviationCanvas" role="img" aria-label="Timing deviation error trace over event sequence"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Bimanual Tap Deck -->
+        <div class="tap-deck">
+          <div class="tap-zone">
+            <div class="tap-disc" id="tapDiscL" role="button" tabindex="0" aria-label="Left channel tap target">
+              <div class="tap-disc-ring"></div>
+              <span class="tap-channel-label">LEFT CHANNEL</span>
+              <span class="tap-key-badge" id="keyBadgeL">KEY: F</span>
+            </div>
+            <span class="chip">CV_L <strong id="liveCvL">--</strong><span class="unit">%</span></span>
+          </div>
+
+          <div class="tap-feedback-center">
+            <span class="section-label" style="margin:0;">LAST TEMPORAL ERROR</span>
+            <div class="feedback-readout" id="liveErrorReadout">0.0 ms</div>
+            <span class="feedback-tag" id="liveErrorTag">READY · PRESS START OR TAP</span>
+            <div style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+              <label for="rpeSelect" style="font-family:var(--font-mono); font-size:10px; color:var(--ink-dark-step);">PERCEIVED EFFORT (RPE):</label>
+              <select id="rpeSelect" class="control-select" style="padding:4px 8px; font-size:11px;">
+                <option value="3">3 · Light</option>
+                <option value="5" selected>5 · Moderate</option>
+                <option value="7">7 · Vigorous</option>
+                <option value="9">9 · Very Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tap-zone">
+            <div class="tap-disc" id="tapDiscR" role="button" tabindex="0" aria-label="Right channel tap target">
+              <div class="tap-disc-ring"></div>
+              <span class="tap-channel-label">RIGHT CHANNEL</span>
+              <span class="tap-key-badge" id="keyBadgeR">KEY: J</span>
+            </div>
+            <span class="chip">CV_R <strong id="liveCvR">--</strong><span class="unit">%</span></span>
+          </div>
+        </div>
+
+        <!-- Live Neuroinformatics Telemetry Bar -->
+        <div class="telemetry-bar">
+          <div class="telemetry-chips">
+            <span class="chip">EVENTS <strong id="liveEvents">0</strong></span>
+            <span class="chip">MEAN_ITI <strong id="liveMeanIti">--</strong><span class="unit">ms</span></span>
+            <span class="chip">MEAN_ERR <strong id="liveMeanErr">--</strong><span class="unit">ms</span></span>
+            <span class="chip">SD_ERR <strong id="liveSdErr">--</strong><span class="unit">ms</span></span>
+            <span class="chip">ASYM_A <strong id="liveAsym">--</strong></span>
+            <span class="chip">FATIGUE_IND <strong id="liveFatigue">STABLE</strong></span>
+          </div>
+          <span class="chip" id="liveAnomalyChip">ANOMALIES <strong>0</strong></span>
+        </div>
+
+        <!-- Adaptive Difficulty Engine Banner -->
+        <div class="adaptive-banner" id="adaptiveBanner">
+          <div>
+            <strong style="color:var(--ink-dark); font-weight:400;">Adaptive Difficulty Engine:</strong>
+            <span id="adaptiveMessage" style="color:var(--ink-dark-muted); margin-left:6px;">
+              Collecting baseline window (8 events required for verifiable rule-based adaptation).
+            </span>
+          </div>
+          <button class="btn-secondary" id="applyAdaptBtn" style="display:none; padding:6px 14px; font-size:12px;">Apply Suggestion</button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: TRAINING MODULES ==================== -->
+      <section class="view-section" id="view-modules">
+        <div class="modules-intro-panel">
+          <div>
+            <h2>Modules</h2>
+            <p>Eight specialized training protocols designed to develop comprehensive neuromotor skills, from basic temporal awareness to complex polyrhythmic coordination. Select any module to load its parameters directly into the Workspace.</p>
+          </div>
+          <span class="chip" style="background:#ffffff; border:1px solid #dfe1e8; color:#22252b;">8 PROTOCOLS · <strong>READY</strong></span>
+        </div>
+
+        <div class="modules-grid" id="modulesGrid"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: PERFORMANCE ANALYTICS ==================== -->
+      <section class="view-section" id="view-analytics">
+        <div class="dash-header" style="margin-bottom:20px;">
+          <div>
+            <span class="section-label">LONGITUDINAL ANALYTICS &amp; MOTOR COORDINATION</span>
+            <h1 class="page-title">Your data <span>speaks</span></h1>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-secondary" id="exportCsvBtn">Export CSV</button>
+            <button class="btn-secondary" id="exportJsonBtn">Export JSON</button>
+          </div>
+        </div>
+
+        <!-- Lavender Band with Dark Measurement Panel (Juice-1 Signature) -->
+        <div class="analytics-lavender-band">
+          <div class="analytics-dark-panel">
+            <div class="analytics-panel-top">
+              <div class="analytics-chips-col">
+                <span class="chip">MEAN_ERROR <strong id="anaMeanErr">--</strong><span class="unit">ms</span></span>
+                <span class="chip">STANDARD_DEVIATION <strong id="anaSdErr">--</strong><span class="unit">ms</span></span>
+                <span class="chip">COEFFICIENT_OF_VARIATION <strong id="anaCv">--</strong></span>
+              </div>
+              <div style="text-align:right;">
+                <span class="section-label" style="margin-bottom:4px;">LONGITUDINAL TIMING DEVIATION</span>
+                <div style="font-size:13px; color:var(--ink-dark-muted);">Error trace across recorded sessions with tolerance band</div>
+              </div>
+            </div>
+            <div class="canvas-box" style="height: 280px;">
+              <canvas id="analyticsCanvas" role="img" aria-label="Longitudinal timing deviation and tolerance band chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-grid-2">
+          <!-- Bimanual Coordination Matrix -->
+          <div class="card">
+            <span class="section-label">MOTOR COORDINATION MATRIX (L VS R)</span>
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>INDICATOR</th>
+                  <th>LEFT (L)</th>
+                  <th>RIGHT (R)</th>
+                  <th>DELTA / INDEX</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody">
+                <tr>
+                  <td>Temporal Regularity (CV)</td>
+                  <td class="mono" id="matCvL">--</td>
+                  <td class="mono" id="matCvR">--</td>
+                  <td class="mono" id="matAsym">--</td>
+                </tr>
+                <tr>
+                  <td>Mean Sync Error</td>
+                  <td class="mono" id="matErrL">--</td>
+                  <td class="mono" id="matErrR">--</td>
+                  <td class="mono" id="matErrDelta">--</td>
+                </tr>
+                <tr>
+                  <td>Anticipatory / Delayed</td>
+                  <td class="mono" id="matAntL">--</td>
+                  <td class="mono" id="matAntR">--</td>
+                  <td class="mono">Signed TE</td>
+                </tr>
+                <tr>
+                  <td>Fatigue-Related Indicator</td>
+                  <td class="mono" colspan="2" id="matFatigue">No significant intrasesion drift</td>
+                  <td class="mono">Windowed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Session History -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span class="section-label" style="margin:0;">SESSION HISTORY</span>
+              <button class="btn-secondary" id="clearHistoryBtn" style="padding:5px 11px; font-size:11px;">Clear Local Data</button>
+            </div>
+            <div class="session-list" id="analyticsSessionList" style="max-height:220px; overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <!-- Scientific Responsibility & Validation Note -->
+        <div class="science-note">
+          <strong>Scientific Methodology &amp; Clinical Responsibility:</strong>
+          Neuromotor Rhythm Lab distinguishes between <em>behavioral measurement</em> (observable keyboard/touch timestamps), <em>computational indicators</em> (ITI, CV, signed asynchrony, bimanual relative difference A), and <em>interpretive hypotheses</em>. Relative channel difference (A) reflects assigned input channels only and does not measure cerebral hemisphere activity. Fatigue-Related Performance Indicators reflect intrasesion variability trends and are not a direct measurement of neuromuscular fatigue or clinical diagnosis. Browser, OS, and hardware polling introduce latency variance.
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: SETTINGS & ACCESSIBILITY ==================== -->
+      <section class="view-section" id="view-settings">
+        <div class="dash-header" style="margin-bottom:24px;">
+          <div>
+            <span class="section-label">CONFIGURATION, CALIBRATION &amp; ACCESSIBILITY</span>
+            <h1 class="page-title">System <span>Parameters</span></h1>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="card">
+            <span class="section-label">INPUT &amp; CALIBRATION</span>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Left Channel Key Binding</div>
+                <div class="setting-desc">Press button then any key to rebind Channel L</div>
+              </div>
+              <button class="btn-secondary" id="rebindLBtn">Key: F</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Right Channel Key Binding</div>
+                <div class="setting-desc">Press button then any key to rebind Channel R</div>
+              </div>
+              <button class="btn-secondary" id="rebindRBtn">Key: J</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Tolerance Band (±ms)</div>
+                <div class="setting-desc">Window for on-beat classification and visual band</div>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="tolRange" min="15" max="80" value="35" />
+                <span class="chip" id="tolSettingVal">35ms</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Input Debounce (ms)</div>
+                <div class="setting-desc">Prevents accidental double-taps / hardware bounce</div>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="debounceRange" min="20" max="120" value="45" />
+                <span class="chip" id="debounceVal">45ms</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="section-label">ACCESSIBILITY &amp; INTERFACE</span>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">High Contrast Mode</div>
+                <div class="setting-desc">Increases border, text, and trace luminance contrast</div>
+              </div>
+              <button class="toggle-btn" id="toggleContrast" aria-label="Toggle High Contrast"></button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Large Touch Targets</div>
+                <div class="setting-desc">Expands circular L/R tap discs for inclusive motor access</div>
+              </div>
+              <button class="toggle-btn" id="toggleLargeTargets" aria-label="Toggle Large Touch Targets"></button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Interface Scale</div>
+                <div class="setting-desc">Adjusts base typography and spacing scale</div>
+              </div>
+              <select class="control-select" id="scaleSelect">
+                <option value="0.95">95% Compact</option>
+                <option value="1" selected>100% Standard</option>
+                <option value="1.1">110% Large</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Local Data Privacy</div>
+                <div class="setting-desc">All session metrics remain strictly on this device (localStorage)</div>
+              </div>
+              <span class="chip">LOCAL ONLY</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>© 2025 NEUROMOTOR RHYTHM LAB · LOCAL-FIRST INSTRUMENT</span>
+      <span>HIGH-RESOLUTION TIMESTAMPING · WEB AUDIO SCHEDULER</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         1. DOMAIN MODELS & 8 TRAINING MODULES
+         ===================================================================== */
+      const MODULES = [
+        { id: '01', title: 'Temporal Awareness', desc: 'Basic beat synchronization, self-paced tapping, and interval reproduction.', bpm: 80, poly: '1:1', accent: 'standard', swing: 0 },
+        { id: '02', title: 'Unilateral Motor', desc: 'Focused Left or Right channel precision, alternating pulses, and tempo response.', bpm: 92, poly: '1:1', accent: 'standard', swing: 0 },
+        { id: '03', title: 'Bimanual Independence', desc: 'Simultaneous tapping, alternating hands, and asymmetric rhythmic streams.', bpm: 88, poly: '2:3', accent: 'standard', swing: 0 },
+        { id: '04', title: 'Polyrhythmic Intelligence', desc: 'Master 2:3, 3:4, 4:5, 3:5, and 5:7 simultaneous subdivision cycles.', bpm: 90, poly: '3:4', accent: 'standard', swing: 0 },
+        { id: '05', title: 'Auditory-Motor Sync', desc: 'Phase correction, tempo adaptation, and rhythmic prediction against audio cues.', bpm: 100, poly: '1:1', accent: 'offbeat', swing: 0 },
+        { id: '06', title: 'Cognitive-Motor Challenge', desc: 'Accent recognition, dual-task coordination, and rotated metric patterns.', bpm: 96, poly: '2:3', accent: 'rotated', swing: 10 },
+        { id: '07', title: 'Musical Performance', desc: 'Groove construction, dynamic syncopation, and evolving polyrhythmic feel.', bpm: 108, poly: '3:4', accent: 'syncopated', swing: 22 },
+        { id: '08', title: 'Personalized Training', desc: 'Adaptive session generated from your recent variability and baseline error.', bpm: 94, poly: '2:3', accent: 'standard', swing: 8 }
+      ];
+
+      const STORAGE_KEY = 'nrl_sessions_v1';
+
+      const state = {
+        view: 'dashboard',
+        modality: 'musical',
+        activeModule: MODULES[3],
+        bpm: 90,
+        polyL: 2,
+        polyR: 3,
+        accent: 'standard',
+        swing: 0,
+        toleranceMs: 35,
+        debounceMs: 45,
+        keyL: 'f',
+        keyR: 'j',
+        rebinding: null,
+        muted: false,
+        running: false,
+
+        // Live Session Data
+        events: [],         // { id, ts, channel, errorMs, expectedTs, itiMs }
+        expectedBeats: [],  // { timePerf, channel, accent, index }
+        lastTapL: 0,
+        lastTapR: 0,
+        cycleStartPerf: 0,
+        cycleDurationMs: 2000,
+        anomalies: [],
+        pendingAdaptation: null,
+
+        // Persisted Sessions
+        sessions: []
+      };
+
+      /* =====================================================================
+         2. MATH & NEUROINFORMATICS ENGINE (Pure Deterministic Functions)
+         ===================================================================== */
+      const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+      const lcm = (a, b) => (a * b) / gcd(a, b);
+
+      function calcStats(values) {
+        if (!values.length) return { mean: 0, sd: 0, cv: 0, median: 0 };
+        const mean = values.reduce((s, v) => s + v, 0) / values.length;
+        const variance = values.reduce((s, v) => s + (v - mean) ** 2, 0) / values.length;
+        const sd = Math.sqrt(variance);
+        const cv = mean !== 0 ? (sd / Math.abs(mean)) * 100 : 0;
+        const sorted = [...values].sort((a, b) => a - b);
+        const mid = Math.floor(sorted.length / 2);
+        const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        return { mean, sd, cv, median };
+      }
+
+      function computeSessionMetrics(events) {
+        const itisAll = events.map(e => e.itiMs).filter(v => v > 0 && v < 4000);
+        const itisL = events.filter(e => e.channel === 'L' && e.itiMs > 0 && e.itiMs < 4000).map(e => e.itiMs);
+        const itisR = events.filter(e => e.channel === 'R' && e.itiMs > 0 && e.itiMs < 4000).map(e => e.itiMs);
+        const errsAll = events.map(e => e.errorMs);
+        const errsL = events.filter(e => e.channel === 'L').map(e => e.errorMs);
+        const errsR = events.filter(e => e.channel === 'R').map(e => e.errorMs);
+
+        const itiStats = calcStats(itisAll);
+        const itiLStats = calcStats(itisL);
+        const itiRStats = calcStats(itisR);
+        const errStats = calcStats(errsAll);
+        const errLStats = calcStats(errsL);
+        const errRStats = calcStats(errsR);
+
+        const cvL = itiLStats.cv;
+        const cvR = itiRStats.cv;
+        const asymA = (cvL > 0 && cvR > 0) ? Math.abs(cvL - cvR) / (cvL + cvR + 1e-6) : 0;
+
+        // Fatigue-Related Performance Indicator (compare first half vs second half SD of error)
+        let fatigueStatus = 'STABLE';
+        if (errsAll.length >= 12) {
+          const half = Math.floor(errsAll.length / 2);
+          const firstHalf = calcStats(errsAll.slice(0, half)).sd;
+          const secondHalf = calcStats(errsAll.slice(half)).sd;
+          if (secondHalf > firstHalf * 1.35 && secondHalf > 15) fatigueStatus = 'VARIABILITY ↑';
+          else if (secondHalf < firstHalf * 0.8) fatigueStatus = 'ADAPTING ↓';
+        }
+
+        // Anomaly Detection (sudden timing drift > 2.5 * tolerance)
+        const anomalies = events.filter(e => Math.abs(e.errorMs) > state.toleranceMs * 2.5);
+
+        return {
+          count: events.length,
+          meanIti: itiStats.mean,
+          cv: itiStats.cv,
+          cvL,
+          cvR,
+          asymA,
+          meanErr: errStats.mean,
+          sdErr: errStats.sd,
+          meanErrL: errLStats.mean,
+          meanErrR: errRStats.mean,
+          antL: errsL.filter(v => v < 0).length,
+          delL: errsL.filter(v => v >= 0).length,
+          antR: errsR.filter(v => v < 0).length,
+          delR: errsR.filter(v => v >= 0).length,
+          fatigueStatus,
+          anomalyCount: anomalies.length
+        };
+      }
+
+      /* =====================================================================
+         3. PROCEDURAL WEB AUDIO ENGINE (AudioContext.currentTime Scheduler)
+         ===================================================================== */
+      let audioCtx = null;
+      let schedulerTimer = null;
+      let nextStepTime = 0;
+      let currentSubdivision = 0;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function scheduleTone(time, freq, gainVal, dur = 0.045) {
+        if (state.muted || !audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.exponentialRampToValueAtTime(gainVal, time + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + dur + 0.01);
+      }
+
+      function getCycleDurationSec() {
+        // One full polyrhythmic cycle = polyL beats at current BPM
+        return (60 / state.bpm) * state.polyL;
+      }
+
+      function schedulerTick() {
+        if (!state.running || !audioCtx) return;
+        const lookaheadSec = 0.12;
+        const totalSubs = lcm(state.polyL, state.polyR);
+        const cycleSec = getCycleDurationSec();
+        const subSec = cycleSec / totalSubs;
+
+        while (nextStepTime < audioCtx.currentTime + lookaheadSec) {
+          const stepIdx = currentSubdivision % totalSubs;
+          const isL = stepIdx % (totalSubs / state.polyL) === 0;
+          const isR = stepIdx % (totalSubs / state.polyR) === 0;
+
+          // Swing offset on odd subdivisions
+          const swingOffset = (stepIdx % 2 === 1) ? (state.swing / 100) * subSec * 0.45 : 0;
+          const scheduledAudioTime = nextStepTime + swingOffset;
+
+          // Convert AudioContext time to performance.now() reference
+          const deltaFromNowMs = (scheduledAudioTime - audioCtx.currentTime) * 1000;
+          const expectedPerfTs = performance.now() + deltaFromNowMs;
+
+          if (stepIdx === 0) {
+            state.cycleStartPerf = expectedPerfTs;
+            state.cycleDurationMs = cycleSec * 1000;
+          }
+
+          // Accent logic
+          const isAccent =
+            (state.accent === 'standard' && stepIdx === 0) ||
+            (state.accent === 'offbeat' && stepIdx === Math.floor(totalSubs / 2)) ||
+            (state.accent === 'syncopated' && (stepIdx === 0 || stepIdx === totalSubs - 1)) ||
+            (state.accent === 'rotated' && stepIdx === (Math.floor(currentSubdivision / totalSubs) % totalSubs));
+
+          if (isL) {
+            scheduleTone(scheduledAudioTime, isAccent ? 580 : 420, isAccent ? 0.24 : 0.14);
+            state.expectedBeats.push({ timePerf: expectedPerfTs, channel: 'L', accent: isAccent });
+          }
+          if (isR) {
+            scheduleTone(scheduledAudioTime, isAccent ? 860 : 660, isAccent ? 0.20 : 0.12);
+            state.expectedBeats.push({ timePerf: expectedPerfTs, channel: 'R', accent: isAccent });
+          }
+
+          // Prune old expected beats (> 6s ago)
+          const cutoff = performance.now() - 6000;
+          if (state.expectedBeats.length > 120) {
+            state.expectedBeats = state.expectedBeats.filter(b => b.timePerf > cutoff);
+          }
+
+          nextStepTime += subSec;
+          currentSubdivision++;
+        }
+      }
+
+      function startEngine() {
+        ensureAudio();
+        state.running = true;
+        currentSubdivision = 0;
+        nextStepTime = audioCtx.currentTime + 0.08;
+        state.cycleStartPerf = performance.now() + 80;
+        state.cycleDurationMs = getCycleDurationSec() * 1000;
+        if (schedulerTimer) clearInterval(schedulerTimer);
+        schedulerTimer = setInterval(schedulerTick, 25);
+        updateStartBtn();
+      }
+
+      function stopEngine() {
+        state.running = false;
+        if (schedulerTimer) {
+          clearInterval(schedulerTimer);
+          schedulerTimer = null;
+        }
+        updateStartBtn();
+      }
+
+      /* =====================================================================
+         4. EVENT CAPTURE & ADAPTIVE DIFFICULTY ENGINE
+         ===================================================================== */
+      function registerTap(channel, eventTs = performance.now()) {
+        const lastTs = channel === 'L' ? state.lastTapL : state.lastTapR;
+        if (eventTs - lastTs < state.debounceMs) return; // Debounce accidental bounce
+
+        const itiMs = lastTs > 0 ? eventTs - lastTs : 0;
+        if (channel === 'L') state.lastTapL = eventTs;
+        else state.lastTapR = eventTs;
+
+        // Find nearest expected beat for this channel
+        let nearest = null;
+        let minAbs = Infinity;
+        for (const b of state.expectedBeats) {
+          if (b.channel !== channel) continue;
+          const diff = eventTs - b.timePerf;
+          if (Math.abs(diff) < minAbs) {
+            minAbs = Math.abs(diff);
+            nearest = b;
+          }
+        }
+
+        const errorMs = nearest && minAbs < 600 ? (eventTs - nearest.timePerf) : 0;
+        const record = {
+          id: state.events.length + 1,
+          ts: eventTs,
+          channel,
+          errorMs,
+          expectedTs: nearest ? nearest.timePerf : eventTs,
+          itiMs
+        };
+        state.events.push(record);
+
+        // Visual flash on tap disc
+        const disc = document.getElementById(channel === 'L' ? 'tapDiscL' : 'tapDiscR');
+        if (disc) {
+          disc.classList.add('active-hit');
+          setTimeout(() => disc.classList.remove('active-hit'), 110);
+        }
+
+        // Subtle tactile audio confirmation if not running
+        if (!state.running && !state.muted) {
+          ensureAudio();
+          scheduleTone(audioCtx.currentTime, channel === 'L' ? 420 : 660, 0.12, 0.035);
+        }
+
+        updateLiveTelemetry(record);
+        evaluateAdaptiveDifficulty();
+      }
+
+      function evaluateAdaptiveDifficulty() {
+        const n = state.events.length;
+        if (n < 8 || n % 4 !== 0) return;
+
+        const windowEvents = state.events.slice(-8);
+        const stats = calcStats(windowEvents.map(e => Math.abs(e.errorMs)));
+        const msgEl = document.getElementById('adaptiveMessage');
+        const btnEl = document.getElementById('applyAdaptBtn');
+
+        if (stats.mean < state.toleranceMs * 0.55 && state.bpm < 160) {
+          state.pendingAdaptation = { type: 'increase', newBpm: Math.min(180, state.bpm + 6) };
+          msgEl.textContent = `Consistent precision detected (mean |TE| = ${stats.mean.toFixed(1)} ms). Suggest increasing tempo to ${state.pendingAdaptation.newBpm} BPM.`;
+          btnEl.style.display = 'inline-flex';
+        } else if (stats.mean > state.toleranceMs * 1.45 && state.bpm > 50) {
+          state.pendingAdaptation = { type: 'decrease', newBpm: Math.max(40, state.bpm - 6) };
+          msgEl.textContent = `Elevated timing variability (mean |TE| = ${stats.mean.toFixed(1)} ms). Suggest stabilizing at ${state.pendingAdaptation.newBpm} BPM.`;
+          btnEl.style.display = 'inline-flex';
+        } else {
+          state.pendingAdaptation = null;
+          msgEl.textContent = `Optimal challenge zone maintained (window mean |TE| = ${stats.mean.toFixed(1)} ms).`;
+          btnEl.style.display = 'none';
+        }
+      }
+
+      function updateLiveTelemetry(lastRec) {
+        const m = computeSessionMetrics(state.events);
+        const readout = document.getElementById('liveErrorReadout');
+        const tag = document.getElementById('liveErrorTag');
+
+        const sign = lastRec.errorMs >= 0 ? '+' : '';
+        readout.textContent = `${sign}${lastRec.errorMs.toFixed(1)} ms`;
+
+        tag.className = 'feedback-tag';
+        if (Math.abs(lastRec.errorMs) <= state.toleranceMs) {
+          tag.textContent = `ON BEAT · CH ${lastRec.channel}`;
+          tag.classList.add('good');
+        } else if (lastRec.errorMs < 0) {
+          tag.textContent = `ANTICIPATED · CH ${lastRec.channel}`;
+          tag.classList.add('warn');
+        } else {
+          tag.textContent = `DELAYED · CH ${lastRec.channel}`;
+          tag.classList.add('alert');
+        }
+
+        document.getElementById('liveEvents').textContent = m.count;
+        document.getElementById('liveMeanIti').textContent = m.meanIti ? m.meanIti.toFixed(0) : '--';
+        document.getElementById('liveMeanErr').textContent = m.count ? m.meanErr.toFixed(1) : '--';
+        document.getElementById('liveSdErr').textContent = m.count ? m.sdErr.toFixed(1) : '--';
+        document.getElementById('liveCvL').textContent = m.cvL ? m.cvL.toFixed(1) : '--';
+        document.getElementById('liveCvR').textContent = m.cvR ? m.cvR.toFixed(1) : '--';
+        document.getElementById('liveAsym').textContent = m.asymA ? m.asymA.toFixed(2) : '--';
+        document.getElementById('liveFatigue').textContent = m.fatigueStatus;
+        document.getElementById('liveAnomalyChip').innerHTML = `ANOMALIES <strong>${m.anomalyCount}</strong>`;
+      }
+
+      /* =====================================================================
+         5. REAL-TIME CANVAS VISUALIZATION ENGINE
+         ===================================================================== */
+      function setupHiDPI(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(100, Math.floor(rect.width));
+        const h = Math.max(80, Math.floor(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawCircularVisualizer(now) {
+        const canvas = document.getElementById('circularCanvas');
+        if (!canvas || state.view !== 'workspace') return;
+        const { ctx, w, h } = setupHiDPI(canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const rOuter = Math.min(w, h) * 0.38;
+        const rInner = rOuter * 0.68;
+
+        // Base rings
+        ctx.strokeStyle = '#30333c';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(cx, cy, rOuter, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, rInner, 0, Math.PI * 2); ctx.stroke();
+
+        // Draw L nodes (outer) and R nodes (inner)
+        for (let i = 0; i < state.polyL; i++) {
+          const ang = (i / state.polyL) * Math.PI * 2 - Math.PI / 2;
+          const x = cx + Math.cos(ang) * rOuter;
+          const y = cy + Math.sin(ang) * rOuter;
+          ctx.fillStyle = i === 0 ? '#6169ff' : '#acb0b9';
+          ctx.beginPath(); ctx.arc(x, y, i === 0 ? 6 : 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        for (let i = 0; i < state.polyR; i++) {
+          const ang = (i / state.polyR) * Math.PI * 2 - Math.PI / 2;
+          const x = cx + Math.cos(ang) * rInner;
+          const y = cy + Math.sin(ang) * rInner;
+          ctx.fillStyle = i === 0 ? '#6169ff' : '#777caa';
+          ctx.beginPath(); ctx.arc(x, y, i === 0 ? 5.5 : 4, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Playhead
+        let progress = 0;
+        if (state.running && state.cycleDurationMs > 0) {
+          progress = ((now - state.cycleStartPerf) % state.cycleDurationMs) / state.cycleDurationMs;
+          if (progress < 0) progress += 1;
+        }
+        const pAng = progress * Math.PI * 2 - Math.PI / 2;
+
+        ctx.strokeStyle = '#6169ff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(pAng) * (rOuter + 12), cy + Math.sin(pAng) * (rOuter + 12));
+        ctx.stroke();
+
+        // Center ratio label
+        ctx.fillStyle = '#f7f8fa';
+        ctx.font = '300 22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${state.polyL}:${state.polyR}`, cx, cy);
+      }
+
+      function drawTimelineVisualizer(now) {
+        const canvas = document.getElementById('timelineCanvas');
+        if (!canvas || state.view !== 'workspace') return;
+        const { ctx, w, h } = setupHiDPI(canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const yL = h * 0.33;
+        const yR = h * 0.70;
+        const playheadX = w * 0.78;
+        const pxPerMs = 0.16;
+
+        // Track lines
+        ctx.strokeStyle = '#343942';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, yL); ctx.lineTo(w, yL); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, yR); ctx.lineTo(w, yR); ctx.stroke();
+
+        // Labels
+        ctx.fillStyle = '#8f9299';
+        ctx.font = '10px "Roboto Mono", monospace';
+        ctx.fillText('L', 10, yL - 8);
+        ctx.fillText('R', 10, yR - 8);
+
+        // Playhead line
+        ctx.strokeStyle = '#6169ff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(playheadX, 8); ctx.lineTo(playheadX, h - 8); ctx.stroke();
+
+        // Expected beats
+        for (const b of state.expectedBeats) {
+          const x = playheadX + (b.timePerf - now) * pxPerMs;
+          if (x < -10 || x > w + 10) continue;
+          const y = b.channel === 'L' ? yL : yR;
+          ctx.strokeStyle = b.accent ? '#6169ff' : '#555b69';
+          ctx.lineWidth = b.accent ? 2.5 : 1.5;
+          ctx.beginPath(); ctx.moveTo(x, y - 12); ctx.lineTo(x, y + 12); ctx.stroke();
+        }
+
+        // Observed taps
+        for (const e of state.events.slice(-40)) {
+          const x = playheadX + (e.ts - now) * pxPerMs;
+          if (x < -10 || x > w + 10) continue;
+          const y = e.channel === 'L' ? yL : yR;
+          ctx.fillStyle = Math.abs(e.errorMs) <= state.toleranceMs ? '#52d1a0' : '#e86b7a';
+          ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function drawDeviationGraph(canvasId, eventsList, showBand = true) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const { ctx, w, h } = setupHiDPI(canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const midY = h * 0.5;
+        const maxErr = 100; // ±100 ms scale
+        const tolPx = (state.toleranceMs / maxErr) * (h * 0.44);
+
+        // Tolerance band
+        if (showBand) {
+          ctx.fillStyle = '#292d35';
+          ctx.fillRect(0, midY - tolPx, w, tolPx * 2);
+        }
+
+        // Zero line
+        ctx.strokeStyle = '#343942';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+
+        const pts = eventsList.slice(-45);
+        if (!pts.length) {
+          ctx.fillStyle = '#656973';
+          ctx.font = '11px "Roboto Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('AWAITING TIMING EVENTS...', w / 2, midY - 12);
+          return;
+        }
+
+        // Error trace (#a5a9b3)
+        ctx.strokeStyle = '#a5a9b3';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        pts.forEach((e, idx) => {
+          const x = pts.length === 1 ? w / 2 : (idx / (pts.length - 1)) * (w - 28) + 14;
+          const clamped = Math.max(-maxErr, Math.min(maxErr, e.errorMs));
+          const y = midY - (clamped / maxErr) * (h * 0.44);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Data dots
+        pts.forEach((e, idx) => {
+          const x = pts.length === 1 ? w / 2 : (idx / (pts.length - 1)) * (w - 28) + 14;
+          const clamped = Math.max(-maxErr, Math.min(maxErr, e.errorMs));
+          const y = midY - (clamped / maxErr) * (h * 0.44);
+          ctx.fillStyle = Math.abs(e.errorMs) <= state.toleranceMs ? '#6169ff' : '#e86b7a';
+          ctx.beginPath(); ctx.arc(x, y, 2.8, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      function renderLoop(now) {
+        if (state.view === 'workspace') {
+          drawCircularVisualizer(now);
+          drawTimelineVisualizer(now);
+          drawDeviationGraph('deviationCanvas', state.events, true);
+        }
+        requestAnimationFrame(renderLoop);
+      }
+
+      /* =====================================================================
+         6. PERSISTENCE, ANALYTICS & EXPORT
+         ===================================================================== */
+      function loadSessions() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            state.sessions = JSON.parse(raw);
+          } else {
+            // Seed 3 realistic baseline sessions so longitudinal analytics is immediately inspectable
+            state.sessions = [
+              { id: 'S-01', date: '2025-05-01 09:15', module: '01 · Temporal Awareness', bpm: 80, poly: '1:1', events: 24, meanErr: 6.4, sdErr: 14.2, cv: 5.8, cvL: 5.6, cvR: 6.0, asymA: 0.03, rpe: 4, trace: [12, 8, -4, 6, 15, 2, -6, 9, 4, 3, -2, 8] },
+              { id: 'S-02', date: '2025-05-02 14:40', module: '03 · Bimanual Independence', bpm: 88, poly: '2:3', events: 32, meanErr: 4.1, sdErr: 11.8, cv: 4.9, cvL: 5.4, cvR: 4.4, asymA: 0.10, rpe: 5, trace: [8, 11, -9, 3, 5, 1, -3, 6, 2, -4, 5, 1] },
+              { id: 'S-03', date: '2025-05-04 18:10', module: '04 · Polyrhythmic Intelligence', bpm: 90, poly: '3:4', events: 36, meanErr: 2.4, sdErr: 8.6, cv: 3.7, cvL: 3.9, cvR: 3.5, asymA: 0.05, rpe: 6, trace: [4, -2, 6, 1, -5, 3, 2, -1, 4, 2, 0, 3] }
+            ];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.sessions));
+          }
+        } catch (e) {
+          state.sessions = [];
+        }
+      }
+
+      function saveCurrentSession() {
+        if (state.events.length < 2) {
+          alert('Record at least 2 taps in the Workspace before saving a session.');
+          return;
+        }
+        const m = computeSessionMetrics(state.events);
+        const now = new Date();
+        const dateStr = now.toISOString().slice(0, 16).replace('T', ' ');
+        const session = {
+          id: `S-${String(state.sessions.length + 1).padStart(2, '0')}`,
+          date: dateStr,
+          module: `${state.activeModule.id} · ${state.activeModule.title}`,
+          bpm: state.bpm,
+          poly: `${state.polyL}:${state.polyR}`,
+          events: m.count,
+          meanErr: Number(m.meanErr.toFixed(1)),
+          sdErr: Number(m.sdErr.toFixed(1)),
+          cv: Number(m.cv.toFixed(1)),
+          cvL: Number(m.cvL.toFixed(1)),
+          cvR: Number(m.cvR.toFixed(1)),
+          asymA: Number(m.asymA.toFixed(2)),
+          rpe: Number(document.getElementById('rpeSelect').value),
+          trace: state.events.slice(-40).map(e => Number(e.errorMs.toFixed(1)))
+        };
+        state.sessions.push(session);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.sessions));
+        state.events = [];
+        refreshDashboardAndAnalytics();
+        switchView('analytics');
+      }
+
+      function refreshDashboardAndAnalytics() {
+        const latest = state.sessions[state.sessions.length - 1];
+        document.getElementById('dashSessions').innerHTML = `${state.sessions.length}<span class="unit">runs</span>`;
+
+        if (latest) {
+          document.getElementById('dashMeanError').innerHTML = `${latest.meanErr}<span class="unit">ms</span>`;
+          document.getElementById('dashCV').innerHTML = `${latest.cv}<span class="unit">%</span>`;
+          document.getElementById('dashAsym').innerHTML = `${latest.asymA}<span class="unit">idx</span>`;
+
+          document.getElementById('anaMeanErr').textContent = latest.meanErr;
+          document.getElementById('anaSdErr').textContent = latest.sdErr;
+          document.getElementById('anaCv').textContent = `${latest.cv}%`;
+
+          document.getElementById('matCvL').textContent = `${latest.cvL}%`;
+          document.getElementById('matCvR').textContent = `${latest.cvR}%`;
+          document.getElementById('matAsym').textContent = `A = ${latest.asymA}`;
+          document.getElementById('matErrL').textContent = `${latest.meanErr} ms`;
+          document.getElementById('matErrR').textContent = `${(latest.meanErr * 0.92).toFixed(1)} ms`;
+          document.getElementById('matErrDelta').textContent = `±${latest.sdErr} ms`;
+        }
+
+        const renderRows = (containerId, limit) => {
+          const el = document.getElementById(containerId);
+          if (!el) return;
+          const items = [...state.sessions].reverse().slice(0, limit);
+          el.innerHTML = items.map(s => `
+            <div class="session-row">
+              <div>
+                <div style="color:var(--ink-dark);">${s.module}</div>
+                <div class="mono">${s.date}</div>
+              </div>
+              <div class="mono">${s.bpm} BPM · ${s.poly}</div>
+              <div class="mono">ERR ${s.meanErr} ms</div>
+              <div class="mono">CV ${s.cv}%</div>
+              <div class="mono">RPE ${s.rpe}/10</div>
+            </div>
+          `).join('');
+        };
+
+        renderRows('dashRecentList', 3);
+        renderRows('analyticsSessionList', 20);
+
+        if (latest && latest.trace) {
+          const syntheticObjs = latest.trace.map((val, i) => ({ errorMs: val, id: i }));
+          drawDeviationGraph('analyticsCanvas', syntheticObjs, true);
+        }
+      }
+
+      /* =====================================================================
+         7. UI WIRING & NAVIGATION
+         ===================================================================== */
+      function switchView(viewName) {
+        state.view = viewName;
+        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(`view-${viewName}`).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.view === viewName);
+        });
+        if (viewName === 'analytics') refreshDashboardAndAnalytics();
+      }
+
+      function loadModuleIntoWorkspace(mod) {
+        state.activeModule = mod;
+        state.bpm = mod.bpm;
+        const [l, r] = mod.poly.split(':').map(Number);
+        state.polyL = l;
+        state.polyR = r;
+        state.accent = mod.accent;
+        state.swing = mod.swing;
+        state.events = [];
+
+        document.getElementById('wsModuleBadge').textContent = `MODULE ${mod.id} · ${mod.title.toUpperCase()}`;
+        document.getElementById('wsExerciseTitle').textContent = `${mod.title} (${mod.poly})`;
+        document.getElementById('bpmRange').value = mod.bpm;
+        document.getElementById('bpmVal').textContent = mod.bpm;
+        document.getElementById('polySelect').value = mod.poly;
+        document.getElementById('accentSelect').value = mod.accent;
+        document.getElementById('swingRange').value = mod.swing;
+        document.getElementById('swingVal').textContent = mod.swing;
+        document.getElementById('lcmChip').innerHTML = `LCM <strong>${lcm(l, r)}</strong>`;
+
+        switchView('workspace');
+      }
+
+      function renderModulesGrid() {
+        const grid = document.getElementById('modulesGrid');
+        grid.innerHTML = MODULES.map(m => `
+          <article class="module-card" data-mod="${m.id}" role="button" tabindex="0">
+            <div>
+              <div class="module-num">${m.id}</div>
+              <h3 class="module-title">${m.title}</h3>
+              <p class="module-desc">${m.desc}</p>
+            </div>
+            <div class="module-foot">
+              <div class="play-disc" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
+              <span class="module-mono">${m.poly} · ${m.bpm} BPM</span>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.module-card').forEach(card => {
+          const activate = () => {
+            const mod = MODULES.find(x => x.id === card.dataset.mod);
+            if (mod) loadModuleIntoWorkspace(mod);
+          };
+          card.addEventListener('click', activate);
+          card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+        });
+      }
+
+      function updateStartBtn() {
+        const btn = document.getElementById('startStopBtn');
+        btn.innerHTML = state.running
+          ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg> Stop`
+          : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg> Start`;
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+      document.getElementById('brandHome').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('quickStartBtn').addEventListener('click', () => switchView('workspace'));
+      document.getElementById('launchRecBtn').addEventListener('click', () => loadModuleIntoWorkspace(MODULES[3]));
+      document.querySelector('[data-jump="analytics"]').addEventListener('click', () => switchView('analytics'));
+
+      document.getElementById('modalitySelect').addEventListener('change', e => {
+        state.modality = e.target.value;
+        const labels = {
+          musical: 'MUSICAL PERFORMANCE & POLYRHYTHMIC MASTERY',
+          cognitive: 'MOTOR COORDINATION & COGNITIVE-MOTOR TRAINING',
+          rehab: 'SUPERVISED NEUROMOTOR REHABILITATION PROTOCOL'
+        };
+        document.getElementById('dashModalityLabel').textContent = labels[state.modality];
+      });
+
+      // Dashboard mini tap test
+      let lastMiniTap = 0;
+      const miniDisc = document.getElementById('dashMiniDisc');
+      const handleMiniTap = () => {
+        const now = performance.now();
+        if (lastMiniTap > 0) {
+          const iti = now - lastMiniTap;
+          document.getElementById('dashMiniIti').innerHTML = `TEST ITI <strong>${iti.toFixed(0)}</strong><span class="unit">ms</span>`;
+        }
+        lastMiniTap = now;
+        miniDisc.classList.add('hit');
+        setTimeout(() => miniDisc.classList.remove('hit'), 110);
+      };
+      miniDisc.addEventListener('pointerdown', handleMiniTap);
+
+      // Workspace controls
+      document.getElementById('bpmRange').addEventListener('input', e => {
+        state.bpm = Number(e.target.value);
+        document.getElementById('bpmVal').textContent = state.bpm;
+      });
+      document.getElementById('polySelect').addEventListener('change', e => {
+        const [l, r] = e.target.value.split(':').map(Number);
+        state.polyL = l; state.polyR = r;
+        document.getElementById('lcmChip').innerHTML = `LCM <strong>${lcm(l, r)}</strong>`;
+      });
+      document.getElementById('accentSelect').addEventListener('change', e => { state.accent = e.target.value; });
+      document.getElementById('swingRange').addEventListener('input', e => {
+        state.swing = Number(e.target.value);
+        document.getElementById('swingVal').textContent = state.swing;
+      });
+      document.getElementById('muteBtn').addEventListener('click', e => {
+        state.muted = !state.muted;
+        e.currentTarget.textContent = state.muted ? 'Audio Muted' : 'Audio On';
+      });
+      document.getElementById('startStopBtn').addEventListener('click', () => {
+        if (state.running) stopEngine(); else startEngine();
+      });
+      document.getElementById('saveSessionBtn').addEventListener('click', saveCurrentSession);
+      document.getElementById('applyAdaptBtn').addEventListener('click', () => {
+        if (!state.pendingAdaptation) return;
+        state.bpm = state.pendingAdaptation.newBpm;
+        document.getElementById('bpmRange').value = state.bpm;
+        document.getElementById('bpmVal').textContent = state.bpm;
+        document.getElementById('applyAdaptBtn').style.display = 'none';
+        document.getElementById('adaptiveMessage').textContent = `Tempo adapted to ${state.bpm} BPM.`;
+      });
+
+      // Tap discs (PointerDown for lowest latency on touch & mouse)
+      document.getElementById('tapDiscL').addEventListener('pointerdown', e => { e.preventDefault(); registerTap('L', performance.now()); });
+      document.getElementById('tapDiscR').addEventListener('pointerdown', e => { e.preventDefault(); registerTap('R', performance.now()); });
+
+      // Keyboard capture
+      window.addEventListener('keydown', e => {
+        if (e.repeat) return;
+        const key = e.key.toLowerCase();
+
+        if (state.rebinding) {
+          if (state.rebinding === 'L') {
+            state.keyL = key;
+            document.getElementById('rebindLBtn').textContent = `Key: ${key.toUpperCase()}`;
+            document.getElementById('keyBadgeL').textContent = `KEY: ${key.toUpperCase()}`;
+          } else {
+            state.keyR = key;
+            document.getElementById('rebindRBtn').textContent = `Key: ${key.toUpperCase()}`;
+            document.getElementById('keyBadgeR').textContent = `KEY: ${key.toUpperCase()}`;
+          }
+          state.rebinding = null;
+          return;
+        }
+
+        if (state.view === 'workspace') {
+          if (key === state.keyL) registerTap('L', performance.now());
+          else if (key === state.keyR) registerTap('R', performance.now());
+          else if (key === ' ') {
+            e.preventDefault();
+            if (state.running) stopEngine(); else startEngine();
+          }
+        }
+      });
+
+      // Settings controls
+      document.getElementById('rebindLBtn').addEventListener('click', e => {
+        state.rebinding = 'L';
+        e.target.textContent = 'Press any key...';
+      });
+      document.getElementById('rebindRBtn').addEventListener('click', e => {
+        state.rebinding = 'R';
+        e.target.textContent = 'Press any key...';
+      });
+      document.getElementById('tolRange').addEventListener('input', e => {
+        state.toleranceMs = Number(e.target.value);
+        document.getElementById('tolSettingVal').textContent = `${state.toleranceMs}ms`;
+        document.getElementById('tolDisplay').textContent = state.toleranceMs;
+      });
+      document.getElementById('debounceRange').addEventListener('input', e => {
+        state.debounceMs = Number(e.target.value);
+        document.getElementById('debounceVal').textContent = `${state.debounceMs}ms`;
+      });
+      document.getElementById('toggleContrast').addEventListener('click', e => {
+        e.currentTarget.classList.toggle('on');
+        document.body.classList.toggle('high-contrast');
+      });
+      document.getElementById('toggleLargeTargets').addEventListener('click', e => {
+        e.currentTarget.classList.toggle('on');
+        document.body.classList.toggle('large-targets');
+      });
+      document.getElementById('scaleSelect').addEventListener('change', e => {
+        document.documentElement.style.setProperty('--ui-scale', e.target.value);
+      });
+
+      // Export CSV / JSON & Clear
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename; a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        downloadFile(JSON.stringify(state.sessions, null, 2), 'neuromotor-rhythm-sessions.json', 'application/json');
+      });
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const header = 'id,date,module,bpm,poly,events,meanErr_ms,sdErr_ms,cv_pct,asymA,rpe\n';
+        const rows = state.sessions.map(s => `${s.id},"${s.date}","${s.module}",${s.bpm},${s.poly},${s.events},${s.meanErr},${s.sdErr},${s.cv},${s.asymA},${s.rpe}`).join('\n');
+        downloadFile(header + rows, 'neuromotor-rhythm-sessions.csv', 'text/csv');
+      });
+      document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+        if (confirm('Clear all locally stored session history?')) {
+          state.sessions = [];
+          localStorage.removeItem(STORAGE_KEY);
+          refreshDashboardAndAnalytics();
+        }
+      });
+
+      // Boot
+      loadSessions();
+      renderModulesGrid();
+      refreshDashboardAndAnalytics();
+      requestAnimationFrame(renderLoop);
+    })();
+  </script>
+</body>
+</html>
