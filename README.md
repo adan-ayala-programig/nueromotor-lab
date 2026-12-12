@@ -6,6 +6,32 @@ Neuromotor Rhythm Lab is an interactive bimanual motor-coordination and polyrhyt
 
 The main application is [`Neuromotor-juice-1.html`](./Neuromotor-juice-1.html). It brings together six views: Dashboard, Training Workspace, Modules, Performance Analytics, Agent Execution Workspace, and System Parameters.
 
+## Application screenshots
+
+### Polyrhythmic Training Workspace
+
+The interactive workspace for bimanual patterns, tempo, accent displacement, and synchronized left/right timing.
+
+![Polyrhythmic Training Workspace showing the 2 Against 3 Independence exercise and the 4:3 cycle visualization](./docs/images/workspace-polyrhythm.webp)
+
+### Layered Procedural Music Engine
+
+The compositional view separates rhythmic foundation, polyrhythmic layering, accent and groove, and musical arrangement.
+
+![Procedural Music Engine with rhythmic foundation, polyrhythmic layer, accent and groove, and musical arrangement](./docs/images/procedural-music-layers.webp)
+
+### Longitudinal Analytics
+
+A session-level view of timing deviation and variability metrics across recorded sessions.
+
+![Longitudinal analytics dashboard with mean timing error, standard deviation, coefficient of variation, and a timing trace](./docs/images/longitudinal-analytics.webp)
+
+### Agent Execution Workspace
+
+The orchestration view exposes the workflow objective, the orchestrator, and nine specialized agents.
+
+![Agent Execution Workspace showing the orchestrator and nine specialized agents](./docs/images/agent-execution-workspace.webp)
+
 ### Capabilities
 
 - L/R response capture, stimulus matching, timing telemetry, and session analysis.
